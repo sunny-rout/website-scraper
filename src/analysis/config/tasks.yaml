@@ -1,0 +1,47 @@
+scraping_task:
+  description: >
+    Scrape the website {website_url} to extract the following information:
+    1. Page title and meta description
+    2. All headings (H1, H2, H3)
+    3. Main content paragraphs
+    4. Any links found on the page
+    5. Images with their alt text
+    
+    IMPORTANT: If the website is protected by Cloudflare or shows 
+    "Checking your browser" message, use the "Cloudflare Bypass Scraper" tool.
+    Otherwise, use the standard scraping tool.
+    
+    Use appropriate scraping tools and techniques. Handle dynamic content if present.
+    Respect the website's robots.txt and implement proper rate limiting.
+
+  expected_output: >
+    A comprehensive JSON structure containing:
+    - page_title: The main title of the page
+    - meta_description: Page meta description
+    - headings: List of all headings with their hierarchy
+    - content: Main text content organized by sections
+    - links: All internal and external links found
+    - images: List of images with URLs and alt text
+    - scraped_at: Timestamp of when the data was collected
+  agent: researcher
+
+analysis_task:
+  description: >
+    Analyze the scraped data from the previous task and provide insights:
+    1. Summarize the main topics covered on the page
+    2. Identify key themes and important information
+    3. Extract contact information if available
+    4. Categorize the type of content (blog, product page, news, etc.)
+    5. Assess the quality and completeness of the scraped data
+    
+    Create a well-structured report with your findings.
+  expected_output: >
+    A detailed analysis report containing:
+    - content_summary: Brief summary of the page content
+    - main_topics: List of primary topics discussed
+    - content_type: Classification of the page type
+    - key_insights: Important findings from the analysis
+    - data_quality_assessment: Evaluation of scraping completeness
+    - recommendations: Suggestions for further data collection or analysis
+  agent: data_analyst
+  context: [scraping_task]
